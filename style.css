@@ -1,0 +1,77 @@
+/* Simple attractive styles for demo product page */
+:root{
+  --bg:#6b97ef;
+  --card:#f8f8fb;
+  --muted:#a5a9b2;
+  --accent:#0ea5a4;
+  --accent-2:#6366f1;
+  --price:#059669;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg), #e9eaec);
+  color:#0e1628;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:980px;
+  margin:40px auto;
+  padding:24px;
+}
+
+h1{margin:0 0 12px;font-size:28px}
+.subtitle{color:var(--muted);margin:0 0 18px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:18px;
+}
+
+.product, .card, .item-card{
+  background:var(--card);
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.08);
+  transition:transform .18s ease,box-shadow .18s ease;
+  border:1px solid rgba(15,23,42,0.03);
+}
+.product:hover, .card:hover, .item-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(15,23,42,0.12)}
+
+.product h2,.product h3,.product .name,
+.card h2,.card h3,.card .name,
+.item-card h2,.item-card h3,.item-card .name{
+  font-size:16px;margin:0 0 8px;color:#0b1220;
+  display:block; /* ensure inline elements like <a> occupy full row */
+}
+
+/* Ensure link-style names inherit the same visual weight and color */
+.card .name, .item-card .name, .product .name{
+  color:#0b1220 !important;
+  font-weight:700;
+  text-decoration:none;
+  display:block;
+}
+/* place price below the title */
+.price,.cost,.amount{
+  display:inline-block;
+  margin-top:8px;
+  padding:6px 10px;border-radius:999px;font-weight:600;
+}
+.price{background:rgba(5,150,105,0.08);color:var(--price)}
+.cost{background:rgba(6,182,212,0.06);color:var(--accent)}
+.amount{background:rgba(99,102,241,0.06);color:var(--accent-2)}
+
+.rating{margin-top:10px;color:var(--muted);font-size:14px}
+.rating .star{color:#f59e0b;margin-right:6px}
+
+.footer-note{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .container{padding:16px;margin:20px}
+  h1{font-size:20px}
+}
